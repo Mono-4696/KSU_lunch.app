@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>京産大 新入生向け 学食完全ガイド＆MAP</title>
+  <!-- Google Fonts（丸みのあるポップなフォント） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       ベースデザイン・カラー設定
+    ========================================= */
+    :root {
+      --primary-orange: #FF7A00;
+      --primary-yellow: #FFD200;
+      --accent-blue: #00A8E8;
+      --bg-cream: #FFFDF7;
+      --text-dark: #333333;
+      --text-gray: #666666;
+      --card-bg: #FFFFFF;
+      --shadow: 0 6px 16px rgba(255, 122, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* =========================================
+       ヘッダーエリア
+    ========================================= */
+    header {
+      background: linear-gradient(135deg, var(--primary-orange) 0%, #FF9E00 100%);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 32px 16px 40px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 4px 12px rgba(255, 122, 0, 0.25);
+      position: relative;
+    }
+
+    .welcome-badge {
+      display: inline-block;
+      background-color: var(--primary-yellow);
+      color: var(--text-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+      text-shadow: 1px 2px 4px rgba(0,0,0,0.15);
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.95;
+    }
+
+    /* =========================================
+       メインコンテナ
+    ========================================= */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* セクション見出し */
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary-orange);
+      margin: 28px 0 16px;
+    }
+
+    .section-title::before,
+    .section-title::after {
+      content: "";
+      height: 3px;
+      width: 24px;
+      background-color: var(--primary-yellow);
+      border-radius: 2px;
+    }
+
+    /* =========================================
+       Googleマップエリア
+    ========================================= */
+    .map-section {
+      margin-top: -20px;
+      background: var(--card-bg);
+      padding: 16px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .map-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 60%; /* スマホで見やすい比率 */
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #EEE;
+    }
+
+    .map-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .map-note {
+      font-size: 0.8rem;
+      color: var(--text-gray);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* =========================================
+       絞り込みフィルターボタン
+    ========================================= */
+    .filter-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background-color: #FFFFFF;
+      border: 2px solid var(--primary-orange);
+      color: var(--primary-orange);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      background-color: #FFF3E6;
+    }
+
+    .filter-btn.active {
+      background-color: var(--primary-orange);
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(255, 122, 0, 0.3);
+    }
+
+    /* =========================================
+       学食カード一覧（グリッドレイアウト）
+    ========================================= */
+    .cafeteria-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 700px) {
+      .cafeteria-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .map-wrapper {
+        padding-top: 45%;
+      }
+    }
+
+    /* 個別カード */
+    .cafe-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 2px solid #FFE8CC;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+    }
+
+    .cafe-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-header {
+      background-color: #FFF5E6;
+      padding: 16px;
+      border-bottom: 2px dashed #FFD8A8;
+      position: relative;
+    }
+
+    .pop-badge {
+      display: inline-block;
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 6px;
+    }
+
+    .cafe-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .cafe-meta {
+      font-size: 0.82rem;
+      color: var(--text-gray);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    /* メニューエリア */
+    .card-body {
+      padding: 16px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .menu-box {
+      background-color: #FAFAFA;
+      border-radius: 14px;
+      padding: 12px;
+      border: 1px solid #EEEEEE;
+    }
+
+    .menu-box.recommend {
+      background-color: #FFFBEB;
+      border: 1.5px solid var(--primary-yellow);
+    }
+
+    .menu-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .label-main {
+      background-color: #E0E0E0;
+      color: #333;
+    }
+
+    .label-rec {
+      background-color: var(--primary-orange);
+      color: #FFF;
+    }
+
+    .menu-content {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .menu-img {
+      width: 76px;
+      height: 76px;
+      border-radius: 10px;
+      object-fit: cover;
+      background-color: #FFE8CC;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--primary-orange);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .menu-info {
+      flex-grow: 1;
+    }
+
+    .menu-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .menu-name {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text-dark);
+    }
+
+    .menu-price {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary-orange);
+      white-space: nowrap;
+    }
+
+    .menu-desc {
+      font-size: 0.8rem;
+      color: var(--text-gray);
+      line-height: 1.4;
+    }
+
+    /* タグ表示 */
+    .card-tags {
+      padding: 0 16px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-pill {
+      font-size: 0.72rem;
+      background-color: #F0F4F8;
+      color: #4A5568;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    /* フッター */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.8rem;
+      color: var(--text-gray);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       ヘッダー
+  ========================================= -->
+  <header>
+    <span class="welcome-badge">🌸 ご入学おめでとうございます！ 🌸</span>
+    <h1>京産大 学食完全ガイド＆MAP</h1>
+    <p>キャンパス内の5つの食堂・カフェを完全網羅！今日のランチを決めよう！</p>
+  </header>
+
+  <main class="container">
+
+    <!-- =========================================
+         Googleマップ埋め込みエリア
+    ========================================= -->
+    <section class="map-section">
+      <div class="map-wrapper">
+        <!-- ▼▼▼ ここからGoogleマップの埋め込みコード（iframe）を差し替え ▼▼▼ -->
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3265.4173712617954!2d135.7554443763218!3d35.07130836329735!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6001a809c2b21671%3A0x6640c10f2994440!2z5Lqs6YO955Sj5qWt5aSn5a2m!5e0!3m2!1sja!2sjp!4v1710000000000!5m2!1sja!2sjp" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+        <!-- ▲▲▲ ここまでGoogleマップの埋め込みコード ▲▲▲ -->
+      </div>
+      <p class="map-note">📍 ピンチアウトで拡大して建物の位置をチェックしよう！</p>
+    </section>
+
+    <!-- =========================================
+         絞り込み＆学食一覧エリア
+    ========================================= -->
+    <h2 class="section-title">5つの学食をチェック！</h2>
+
+    <!-- 絞り込みボタン -->
+    <div class="filter-container" id="filter-buttons">
+      <button class="filter-btn active" data-filter="all">すべて表示 (5)</button>
+      <button class="filter-btn" data-filter="gatsuri">🍖 がっつり食べたい</button>
+      <button class="filter-btn" data-filter="light">🥪 サクッと軽食</button>
+      <button class="filter-btn" data-filter="onecoin">🪙 ワンコイン (500円以下)</button>
+      <button class="filter-btn" data-filter="cafe">☕ おしゃれ・カフェ風</button>
+    </div>
+
+    <!-- ここにJavaScriptで学食カードが自動生成されます -->
+    <div class="cafeteria-grid" id="cafeteria-list"></div>
+
+  </main>
+
+  <footer>
+    <p>※メニューや営業時間は時期により変更になる場合があります。</p>
+    <p>© 京都産業大学 新入生歓迎学食ガイド</p>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       【データ編集エリア】
+       ここにある5つの学食データを書き換えるだけで、画面の表示が自動で変わります！
+       
+       ■ tags（絞り込み用タグ）に使えるキーワード：
+         - "gatsuri"  : がっつり食べたい
+         - "light"    : サクッと軽食
+         - "onecoin"  : ワンコイン (500円以下)
+         - "cafe"     : おしゃれ・カフェ風
+       ■ imageUrl に画像のファイル名（例: "images/katsu.jpg"）を入れると写真が表示されます。
+         空文字（""）のままにすると、自動で「NO IMAGE」のイラスト枠になります。
+    ========================================================================= */
+    const cafeteriaData = [
+      // ▼ 1つ目の学食データ ▼
+      {
+        name: "並楽館（ピロティ・食堂）",
+        badge: "👑 王道・メニュー豊富！",
+        location: "正門から上がってすぐ・キャンパスの中心",
+        hours: "11:00 〜 14:30（平日）",
+        tags: ["gatsuri", "onecoin"],
+        tagLabels: ["がっつり", "ワンコインあり", "座席数No.1"],
+        mainMenu: {
+          name: "特製カツカレー",
+          price: "480円",
+          desc: "サクサクのロースカツが乗った定番人気メニュー！迷ったらコレ。",
+          imageUrl: "" 
+        },
+        recommendMenu: {
+          name: "唐揚げマヨ丼（温玉のせ）",
+          price: "450円",
+          desc: "ジューシーな唐揚げと特製マヨソースがご飯と相性抜群！",
+          imageUrl: ""
+        }
+      },
+
+      // ▼ 2つ目の学食データ ▼
+      {
+        name: "神山ホール 食堂",
+        badge: "🍜 麺類・定食が充実！",
+        location: "神山ホール1階・バス停からもアクセス良好",
+        hours: "11:00 〜 15:00（平日）",
+        tags: ["gatsuri", "onecoin"],
+        tagLabels: ["がっつり", "麺類充実", "ワンコインあり"],
+        mainMenu: {
+          name: "日替わりボリューム定食",
+          price: "520円",
+          desc: "メインのおかずに小鉢と味噌汁がついたバランス満点の定食。",
+          imageUrl: ""
+        },
+        recommendMenu: {
+          name: "京風きつねうどん＆ミニ丼セット",
+          price: "460円",
+          desc: "お出汁が自慢のうどんと日替わりミニ丼のお得なセット！",
+          imageUrl: ""
+        }
+      },
+
+      // ▼ 3つ目の学食データ ▼
+      {
+        name: "Lib（リブ）カフェテリア",
+        badge: "✨ おしゃれカフェ風！",
+        location: "中央図書館の近く・明るく開放的な空間",
+        hours: "10:30 〜 16:30（平日）",
+        tags: ["cafe", "light", "onecoin"],
+        tagLabels: ["おしゃれ空間", "サクッと軽食", "スイーツあり"],
+        mainMenu: {
+          name: "とろ〜り卵のオムライス",
+          price: "500円",
+          desc: "デミグラスソースがたっぷりかかったカフェ風の人気メニュー。",
+          imageUrl: ""
+        },
+        recommendMenu: {
+          name: "焼きたてパニーニ＆ドリンクセット",
+          price: "420円",
+          desc: "空きコマの休憩や勉強の合間にぴったりの軽食セット。",
+          imageUrl: ""
+        }
+      },
+
+      // ▼ 4つ目の学食データ ▼
+      {
+        name: "雄飛館 レストラン・ラウンジ",
+        badge: "🍖 ガッツリ派の聖地！",
+        location: "雄飛館内・クラブやサークル棟にも近い",
+        hours: "11:30 〜 14:30（平日）",
+        tags: ["gatsuri"],
+        tagLabels: ["がっつり", "大盛りOK", "運動部おすすめ"],
+        mainMenu: {
+          name: "鉄板ハンバーグ定食",
+          price: "580円",
+          desc: "食べ応え抜群のジューシーなハンバーグで午後の講義も乗り切れる！",
+          imageUrl: ""
+        },
+        recommendMenu: {
+          name: "メガ盛りチキン南蛮プレート",
+          price: "600円",
+          desc: "特製タルタルソースがたっぷり！お腹ペコペコの新入生にイチオシ。",
+          imageUrl: ""
+        }
+      },
+
+      // ▼ 5つ目の学食データ ▼
+      {
+        name: "14号館 ベーカリー＆カフェ",
+        badge: "🥪 サクッと軽食・パン！",
+        location: "14号館1階・講義棟のすぐそば",
+        hours: "8:30 〜 17:00（平日）",
+        tags: ["light", "onecoin", "cafe"],
+        tagLabels: ["サクッと軽食", "ワンコイン以下", "朝から営業"],
+        mainMenu: {
+          name: "手作りサンドイッチBOX",
+          price: "380円",
+          desc: "たまご・ハムチーズなど具だくさん！教室に持ち込んで食べるのもOK。",
+          imageUrl: ""
+        },
+        recommendMenu: {
+          name: "焼きたてメロンパン＆カフェラテ",
+          price: "320円",
+          desc: "外はサクサク中はふわふわ！1限前の朝ごはんや小腹が空いた時に。",
+          imageUrl: ""
+        }
+      }
+    ];
+    /* =========================================================================
+       【データ編集エリアここまで】
+       ※これより下のコードは画面を動かすためのプログラムなので触らなくてOKです。
+    ========================================================================= */
+
+    const listContainer = document.getElementById('cafeteria-list');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    // 画像枠を生成する関数
+    function createImageHtml(imageUrl, altText) {
+      if (imageUrl && imageUrl.trim() !== "") {
+        return `<img src="${imageUrl}" alt="${altText}" class="menu-img">`;
+      } else {
+        return `<div class="menu-img">🍽️<br>PHOTO</div>`;
+      }
+    }
+
+    // カードを描画する関数
+    function renderCards(filterTag = 'all') {
+      listContainer.innerHTML = '';
+
+      const filteredData = filterTag === 'all'
+        ? cafeteriaData
+        : cafeteriaData.filter(item => item.tags.includes(filterTag));
+
+      filteredData.forEach(cafe => {
+        const tagsHtml = cafe.tagLabels
+          .map(label => `<span class="tag-pill">#${label}</span>`)
+          .join('');
+
+        const cardHtml = `
+          <article class="cafe-card">
+            <div class="card-header">
+              <span class="pop-badge">${cafe.badge}</span>
+              <h3 class="cafe-name">${cafe.name}</h3>
+              <div class="cafe-meta">
+                <span>📍 場所：${cafe.location}</span>
+                <span>⏰ 営業：${cafe.hours}</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <!-- メインメニュー -->
+              <div class="menu-box">
+                <span class="menu-label label-main">定番メイン</span>
+                <div class="menu-content">
+                  ${createImageHtml(cafe.mainMenu.imageUrl, cafe.mainMenu.name)}
+                  <div class="menu-info">
+                    <div class="menu-title-row">
+                      <span class="menu-name">${cafe.mainMenu.name}</span>
+                      <span class="menu-price">${cafe.mainMenu.price}</span>
+                    </div>
+                    <p class="menu-desc">${cafe.mainMenu.desc}</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- おすすめメニュー -->
+              <div class="menu-box recommend">
+                <span class="menu-label label-rec">★ イチオシ！</span>
+                <div class="menu-content">
+                  ${createImageHtml(cafe.recommendMenu.imageUrl, cafe.recommendMenu.name)}
+                  <div class="menu-info">
+                    <div class="menu-title-row">
+                      <span class="menu-name">${cafe.recommendMenu.name}</span>
+                      <span class="menu-price">${cafe.recommendMenu.price}</span>
+                    </div>
+                    <p class="menu-desc">${cafe.recommendMenu.desc}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-tags">
+              ${tagsHtml}
+            </div>
+          </article>
+        `;
+        listContainer.insertAdjacentHTML('beforeend', cardHtml);
+      });
+    }
+
+    // フィルターボタンのクリックイベント
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // アクティブ表示の切り替え
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // 絞り込み実行
+        const selectedFilter = btn.getAttribute('data-filter');
+        renderCards(selectedFilter);
+      });
+    });
+
+    // 初期表示
+    renderCards('all');
+  </script>
+</body>
+</html>
